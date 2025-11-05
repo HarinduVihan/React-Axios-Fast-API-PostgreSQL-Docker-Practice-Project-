@@ -1,35 +1,16 @@
-import { useState, useEffect } from "react";
-import axios from "./axios";
+import View from "./pages/View";
+import Add from "./pages/Add";
+import { Routes, Route } from "react-router-dom";
 
 import "./App.css";
 
 function App() {
-  const [products, setProducts] = useState([]);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    getProducts();
-  }, []);
-
-  async function getProducts() {
-    try {
-      const response = await axios.get("/products");
-      setProducts(response.data.products);
-    } catch (error) {
-      setError(error.message);
-    }
-  }
-
   return (
     <>
-      {error !== "" && error}
-      {products.map((product, index) => {
-        return (
-          <h3 key={index}>
-            {product.title} - ${product.price}
-          </h3>
-        );
-      })}
+      <Routes>
+        <Route path="/" element={<View />}></Route>
+        <Route path="/add" element={<Add />}></Route>
+      </Routes>
     </>
   );
 }
