@@ -8,11 +8,17 @@ function App() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    axios
-      .get("/products")
-      .then((response) => setProducts(response.data.products))
-      .catch((error) => setError(error.message));
+    getProducts();
   }, []);
+
+  async function getProducts() {
+    try {
+      const response = await axios.get("/products");
+      setProducts(response.data.products);
+    } catch (error) {
+      setError(error.message);
+    }
+  }
 
   return (
     <>
