@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import axios from "axios";
+import axios from "./axios";
 
 import "./App.css";
 
@@ -9,7 +9,7 @@ function App() {
 
   useEffect(() => {
     axios
-      .get("https://dummyjson.com/products")
+      .get("/products")
       .then((response) => setProducts(response.data.products))
       .catch((error) => setError(error.message));
   }, []);
