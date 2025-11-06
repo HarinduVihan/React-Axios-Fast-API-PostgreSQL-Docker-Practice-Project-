@@ -1,8 +1,9 @@
-import View from "./pages/View";
-import Add from "./pages/Add";
 import { Routes, Route } from "react-router-dom";
 
 import "./App.css";
+import EditDelete from "./pages/EditDelete";
+import View from "./pages/View";
+import Add from "./pages/Add";
 
 function App() {
   return (
@@ -10,6 +11,7 @@ function App() {
       <Routes>
         <Route path="/" element={<View />}></Route>
         <Route path="/add" element={<Add />}></Route>
+        <Route path="/edit" element={<EditDelete />}></Route>
       </Routes>
     </>
   );

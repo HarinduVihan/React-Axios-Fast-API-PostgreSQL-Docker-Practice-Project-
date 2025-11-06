@@ -27,7 +27,7 @@ function View() {
       {products.map((product, index) => {
         return (
           <p key={index}>
-            {product.name} - ${product.price}
+            {product.id}. {product.name} - ${product.price}
           </p>
         );
       })}
