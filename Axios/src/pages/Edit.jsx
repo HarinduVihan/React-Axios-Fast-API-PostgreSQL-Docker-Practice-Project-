@@ -50,6 +50,7 @@ export default function Edit() {
           value={product.price}
         />
         <br />
+        <br />
         <button type="submit">Save</button>
       </form>
       {error && <p style={{ color: "red" }}>{error}</p>}

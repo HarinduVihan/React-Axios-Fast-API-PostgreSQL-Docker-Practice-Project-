@@ -47,6 +47,7 @@ export default function Add() {
           value={product.price}
         />
         <br />
+        <br />
         <button type="submit">Add</button>
       </form>
       {error && <p style={{ color: "red" }}>{error}</p>}
