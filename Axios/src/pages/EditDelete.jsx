@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
 import NavBar from "../components/NavBar";
 import axios from "../axios";
+import { useNavigate } from "react-router";
 
 export default function EditDelete() {
   const [products, setProducts] = useState([]);
   const [error, setError] = useState("");
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     getProducts();
@@ -28,6 +31,10 @@ export default function EditDelete() {
     }
   }
 
+  function handleNavigate(id) {
+    navigate(`/edit/${id}`);
+  }
+
   return (
     <>
       <NavBar />
@@ -44,12 +51,21 @@ export default function EditDelete() {
             }}
           >
             {product.id}. {product.name} - ${product.price}
-            <button
-              onClick={() => deleteProduct(product.id)}
-              style={{ backgroundColor: "red", color: "black" }}
+            <div
+              style={{
+                display: "flex",
+                gap: "20px",
+                alignItems: "center",
+              }}
             >
-              Delete
-            </button>
+              <button onClick={() => handleNavigate(product.id)}>Edit</button>
+              <button
+                onClick={() => deleteProduct(product.id)}
+                style={{ backgroundColor: "red", color: "black" }}
+              >
+                Delete
+              </button>
+            </div>
           </p>
         );
       })}

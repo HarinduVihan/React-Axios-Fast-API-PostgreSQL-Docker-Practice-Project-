@@ -17,7 +17,7 @@ export default function NavBar() {
             <a href="/add">Add Products</a>
           </li>
           <li>
-            <a href="/edit">Edit/Delete Products</a>
+            <a href="/delete">Edit/Delete Products</a>
           </li>
         </ul>
       </div>
