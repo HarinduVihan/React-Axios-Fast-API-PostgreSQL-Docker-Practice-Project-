@@ -14,7 +14,7 @@ export default function Add() {
   async function addProduct(event) {
     event.preventDefault();
     try {
-      await axios.post("/products/add", product);
+      await axios.post("/products", product);
       alert("Product added Successfully!!");
       setProduct({ name: "", price: "" });
     } catch (error) {
