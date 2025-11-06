@@ -1,3 +1,5 @@
+from itertools import product
+
 import uvicorn
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -5,8 +7,13 @@ from pydantic import BaseModel
 from typing import List
 
 class Product(BaseModel):
+    id: int
     name: str
     price:float
+
+class ProductInput(BaseModel):
+    name: str
+    price: float
 
 class Products(BaseModel):
     products: List[Product]
@@ -32,7 +39,9 @@ def get_products():
     return Products(products=memory_db["products"])
 
 @app.post("/products")
-def add_product(product: Product):
+def add_product(product_input: ProductInput):
+    new_id = len(memory_db["products"]) + 1
+    product = Product(id = new_id, **product_input.dict())
     memory_db["products"].append(product)
     return product
 
