@@ -12,18 +12,6 @@ export default function Edit() {
     setProduct((prevProduct) => ({ ...prevProduct, [id]: value }));
   }
 
-  //   async function addProduct(event) {
-  //     event.preventDefault();
-  //     try {
-  //       await axios.post("/products", product);
-  //       alert("Product added Successfully!!");
-  //       setProduct({ name: "", price: "" });
-  //     } catch (error) {
-  //       setError(error.message);
-  //       alert(error.message);
-  //     }
-  //   }
-
   useEffect(() => {
     getProductDetails();
   }, []);
