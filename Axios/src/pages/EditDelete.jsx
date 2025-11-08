@@ -31,8 +31,8 @@ export default function EditDelete() {
     }
   }
 
-  function handleNavigate(id) {
-    navigate(`/edit/${id}`);
+  function handleNavigate(prodcutId) {
+    navigate(`/edit/${prodcutId}`);
   }
 
   return (

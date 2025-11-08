@@ -62,5 +62,15 @@ def delete_product(product_id: int):
             return removed_product
     raise HTTPException(status_code=404, detail="Product not found")
 
+@app.put("/products/{product_id}", response_model=Product)
+def update_product(product_id: int, product_input: ProductInput):
+    for index, product in enumerate(memory_db["products"]):
+        if product.id == product_id:
+            updated_product = Product(id=product_id, **product_input.dict())
+            memory_db["products"][index] = updated_product
+            return updated_product
+    raise HTTPException(status_code=404, detail="Product not found")
+
+
 if __name__ == "__main__":
     uvicorn.run(app,host="0.0.0.0",port=8000)

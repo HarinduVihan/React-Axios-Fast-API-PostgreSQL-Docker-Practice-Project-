@@ -3,7 +3,7 @@ import { useParams } from "react-router";
 import axios from "../axios";
 
 export default function Edit() {
-  const { id } = useParams();
+  const { prodcutId } = useParams();
   const [error, setError] = useState("");
   const [product, setProduct] = useState({ name: "", price: "" });
 
@@ -25,23 +25,35 @@ export default function Edit() {
   //   }
 
   useEffect(() => {
-    getProductDetails(id);
+    getProductDetails();
   }, []);
 
-  async function getProductDetails(id) {
+  async function getProductDetails() {
     try {
-      const response = await axios.get(`/products/${id}`);
+      const response = await axios.get(`/products/${prodcutId}`);
       setProduct(response.data);
     } catch (error) {
       setError(error.message);
+      alert(error.message);
+    }
+  }
+
+  async function updateProduct(event) {
+    event.preventDefault();
+    try {
+      await axios.put(`/products/${prodcutId}`, product);
+      alert("Product updated successfully!");
+    } catch (error) {
+      setError(error.message);
+      alert(error.message);
     }
   }
 
   return (
     <>
-      <form>
+      <form onSubmit={updateProduct}>
         <h2>Edit Product</h2>
-        <label>Id : {id}</label>
+        <label>Id : {prodcutId}</label>
         <br />
         <br />
         <label htmlFor="name">Name</label>

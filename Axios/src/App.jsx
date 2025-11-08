@@ -13,7 +13,7 @@ function App() {
         <Route path="/" element={<View />}></Route>
         <Route path="/add" element={<Add />}></Route>
         <Route path="/delete" element={<EditDelete />}></Route>
-        <Route path="/edit/:id" element={<Edit />}></Route>
+        <Route path="/edit/:prodcutId" element={<Edit />}></Route>
       </Routes>
     </>
   );
