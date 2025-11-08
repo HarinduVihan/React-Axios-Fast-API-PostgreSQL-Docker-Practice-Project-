@@ -39,6 +39,14 @@ memory_db = {"products": []}
 def get_products():
     return Products(products=memory_db["products"])
 
+@app.get("/products/{id}", response_model=Product)
+def get_product(id: int):
+    for product in memory_db["products"]:
+        if product.id == id:
+            return product
+    raise HTTPException(status_code=404, detail="Product not found")
+
+
 @app.post("/products")
 def add_product(product_input: ProductInput):
     new_id = len(memory_db["products"]) + 1

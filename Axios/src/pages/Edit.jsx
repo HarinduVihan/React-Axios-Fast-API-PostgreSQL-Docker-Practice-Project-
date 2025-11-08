@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import axios from "../axios";
 
@@ -23,6 +23,19 @@ export default function Edit() {
   //       alert(error.message);
   //     }
   //   }
+
+  useEffect(() => {
+    getProductDetails(id);
+  }, []);
+
+  async function getProductDetails(id) {
+    try {
+      const response = await axios.get(`/products/${id}`);
+      setProduct(response.data);
+    } catch (error) {
+      setError(error.message);
+    }
+  }
 
   return (
     <>
