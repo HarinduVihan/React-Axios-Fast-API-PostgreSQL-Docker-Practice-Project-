@@ -57,8 +57,6 @@ def get_product(product_id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=404, detail="Product not found")
     return product
 
-
-
 @app.post("/products", response_model=ProductBase)
 def add_product(product: ProductBase, db: Session = Depends(get_db)):
     new_product = models.Product(**product.dict())
@@ -97,6 +95,18 @@ def delete_product(product_id: int , db:Session = Depends(get_db)):
 #             memory_db["products"][index] = updated_product
 #             return updated_product
 #     raise HTTPException(status_code=404, detail="Product not found")
+
+@app.put('/products/{product_id}', response_model=Product)
+def update_product(updateProdcut: ProductBase, product_id: int, db: Session = Depends(get_db)):
+    product_query = db.query(models.Product).filter(models.Product.id == product_id)
+    product = product_query.first()
+    if product == None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"product with id: {product_id} not found")
+
+    product_query.update(updateProdcut.dict(), synchronize_session=False)
+    db.commit()
+
+    return product_query.first()
 
 if __name__ == "__main__":
     uvicorn.run(app,host="0.0.0.0",port=8000)
