@@ -3,9 +3,6 @@ from fastapi import FastAPI, HTTPException, Depends , status ,Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import List, Annotated
-
-from pyexpat import model
-
 import models
 from database import engin,SessionLocal
 from sqlalchemy.orm import Session
@@ -76,25 +73,6 @@ def delete_product(product_id: int , db:Session = Depends(get_db)):
     db.commit()
 
     return Response(status_code=status.HTTP_204_NO_CONTENT)
-
-# @app.put("/products/{product_id}", response_model=Product)
-# def update_product(product_id: int, product_input: ProductInput):
-#     for index, product in enumerate(memory_db["products"]):
-#         if product.id == product_id:
-#             updated_product = Product(id=product_id, **product_input.dict())
-#             memory_db["products"][index] = updated_product
-#             return updated_product
-#     raise HTTPException(status_code=404, detail="Product not found")
-
-
-# @app.put("/products/{product_id}", response_model=Product)
-# def update_product(product_id: int, Product: Product):
-#     for index, product in enumerate(memory_db["products"]):
-#         if product.id == product_id:
-#             updated_product = Product(id=product_id, **Product.dict())
-#             memory_db["products"][index] = updated_product
-#             return updated_product
-#     raise HTTPException(status_code=404, detail="Product not found")
 
 @app.put('/products/{product_id}', response_model=Product)
 def update_product(updateProdcut: ProductBase, product_id: int, db: Session = Depends(get_db)):
