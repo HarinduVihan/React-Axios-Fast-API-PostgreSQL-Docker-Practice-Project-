@@ -1,5 +1,5 @@
 import uvicorn
-from fastapi import FastAPI, HTTPException, Depends
+from fastapi import FastAPI, HTTPException, Depends , status ,Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import List, Annotated
@@ -70,6 +70,18 @@ def add_product(product: ProductBase, db: Session = Depends(get_db)):
 #             removed_product = memory_db["products"].pop(index)
 #             return removed_product
 #     raise HTTPException(status_code=404, detail="Product not found")
+
+@app.delete("/products/{product_id}")
+def delete_product(product_id: int , db:Session = Depends(get_db)):
+    product_query = db.query(models.Product).filter(models.Product.id == product_id)
+    product = product_query.first()
+    if product == None:
+        raise HTTPException(status_code=404, detail="Product not found")
+
+    product_query.delete(synchronize_session=False)
+    db.commit()
+
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 # @app.put("/products/{product_id}", response_model=Product)
 # def update_product(product_id: int, product_input: ProductInput):
