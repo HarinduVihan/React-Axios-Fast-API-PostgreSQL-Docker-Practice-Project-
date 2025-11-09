@@ -3,6 +3,9 @@ from fastapi import FastAPI, HTTPException, Depends , status ,Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import List, Annotated
+
+from pyexpat import model
+
 import models
 from database import engin,SessionLocal
 from sqlalchemy.orm import Session
@@ -47,12 +50,13 @@ def get_products(db: Session = Depends(get_db)):
     products = db.query(models.Product).all()
     return {"products": products}
 
-# @app.get("/products/{id}", response_model=ProductBase)
-# def get_product(id: int):
-#     for product in memory_db["products"]:
-#         if product.id == id:
-#             return product
-#     raise HTTPException(status_code=404, detail="Product not found")
+@app.get("/products/{product_id}", response_model=Product)
+def get_product(product_id: int, db: Session = Depends(get_db)):
+    product = db.query(models.Product).get(product_id)
+    if not product:
+        raise HTTPException(status_code=404, detail="Product not found")
+    return product
+
 
 
 @app.post("/products", response_model=ProductBase)
@@ -62,14 +66,6 @@ def add_product(product: ProductBase, db: Session = Depends(get_db)):
     db.commit()
     db.refresh(new_product)
     return new_product
-
-# @app.delete("/products/{product_id}")
-# def delete_product(product_id: int):
-#     for index, product in enumerate(memory_db["products"]):
-#         if product.id == product_id:
-#             removed_product = memory_db["products"].pop(index)
-#             return removed_product
-#     raise HTTPException(status_code=404, detail="Product not found")
 
 @app.delete("/products/{product_id}")
 def delete_product(product_id: int , db:Session = Depends(get_db)):
