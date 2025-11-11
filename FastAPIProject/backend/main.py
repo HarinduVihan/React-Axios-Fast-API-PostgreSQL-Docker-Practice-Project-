@@ -3,8 +3,8 @@ from fastapi import FastAPI, HTTPException, Depends , status ,Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import List, Annotated
-import models
-from database import engin,SessionLocal
+from . import models
+from .database import engin,SessionLocal
 from sqlalchemy.orm import Session
 
 app = FastAPI()

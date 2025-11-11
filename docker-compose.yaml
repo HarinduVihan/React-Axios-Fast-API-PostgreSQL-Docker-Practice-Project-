@@ -1,0 +1,40 @@
+# version: "3"
+services:
+  api:
+    build:
+      context: .
+      dockerfile: FastAPIProject/backend/Dockerfile
+    volumes:
+      - ./FastAPIProject:/app
+    ports:
+      - "8000:8000"
+    command: uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
+    environment:
+      - PYTHONPATH=/app
+      - DATABASE_HOSTNAME=localhost
+      - DATABASE_PORT=5432
+      - DATABASE_PASSWORD=123
+      - DATABASE_NAME=axiosProject
+      - DATABASE_USERNAME=postgres
+
+  frontend:
+    build:
+      context: ./FrontEnd
+    ports:
+      - 5173:5173
+    depends_on:
+      - api
+    environment:
+      - REACT_APP_API_URL=http://localhost:8000
+
+  postgres:
+    image: postgres:18
+    environment:
+      - POSTGRES_PASSWORD=123
+      - POSTGRES_DB=axiosProject
+
+    volumes:
+      - postgres-db:/var/lib/postgresql
+
+volumes:
+  postgres-db:
