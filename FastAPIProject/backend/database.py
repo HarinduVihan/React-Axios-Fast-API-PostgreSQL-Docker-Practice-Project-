@@ -1,8 +1,9 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.ext.declarative import declarative_base
+from config import settings
 
-URL_DATABASE = 'postgresql://postgres:123@localhost:5432/axiosProject'
+URL_DATABASE = f'postgresql://{settings.database_username}:{settings.database_password}@{settings.database_hostname}:{settings.database_port}/{settings.database_name}'
 
 engin = create_engine(URL_DATABASE)
 
