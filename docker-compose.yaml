@@ -9,13 +9,8 @@ services:
     ports:
       - "8000:8000"
     command: uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
-    environment:
-      - PYTHONPATH=/app
-      - DATABASE_HOSTNAME=localhost
-      - DATABASE_PORT=5432
-      - DATABASE_PASSWORD=123
-      - DATABASE_NAME=axiosProject
-      - DATABASE_USERNAME=postgres
+    env_file:
+      - FastAPIProject/backend/.env
 
   frontend:
     build:
